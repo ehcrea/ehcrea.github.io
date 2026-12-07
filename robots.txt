@@ -10,3 +10,4 @@ Sitemap: https://ehcrea.github.io/galvanic-corrosion-checker/sitemap.xml
 Sitemap: https://ehcrea.github.io/bolted-joint-calculator/sitemap.xml
 Sitemap: https://ehcrea.github.io/mil-std-810-toolkit/sitemap.xml
 Sitemap: https://ehcrea.github.io/mechatronics-design-toolkit/sitemap.xml
+Sitemap: https://ehcrea.github.io/opto-mechanical-calculators/sitemap.xml
