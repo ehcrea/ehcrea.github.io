@@ -444,6 +444,8 @@ function storyLayout() {
   const m = Math.round(660 * (1 - q)), txt = m ? `T−${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` : u > N + .06 ? 'Lift-off' : 'T−00:00';
   if (txt !== clockTxt) { $('#clock-t').textContent = clockTxt = txt; const a = 19 * 60 - m; $('#hh').setAttribute('transform', `rotate(${a / 2 % 360})`); $('#mh').setAttribute('transform', `rotate(${a * 6 % 360})`); }
 }
+/* footer link: jump, because a smooth scroll would replay the whole story backwards */
+$('#up').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'instant' }); $('.logo').focus({ preventScroll: true }); });
 const target = () => { const r = story.el.getBoundingClientRect(), run = r.height - story.H; return clamp(-r.top / run) * LAST; };
 const goTo = i => { const r = story.el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - story.H) * (i / LAST) + 1, behavior: still.matches ? 'auto' : 'smooth' }); };
 stops.forEach((b, i) => { b.setAttribute('aria-label', 'Go to step ' + (i + 1) + ': ' + b.textContent.trim()); b.addEventListener('click', () => goTo(i)); });

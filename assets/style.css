@@ -90,7 +90,8 @@ h1{font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.92;padding:.6rem var(--pad)
 .tools li a:hover,.tools li a:focus-visible{background:var(--go);color:#fff}
 .tools li a:hover .ic,.tools li a:focus-visible .ic{background:var(--paper);color:var(--deep)}
 footer{background:#040A1E;color:#D3E3FF;padding:3.5rem 0 2.5rem}
-footer .big{font:800 clamp(2.4rem,5vw,4.4rem)/1 "Sofia XC",sans-serif;margin-bottom:1.6rem;color:#FFFFFF}
+footer .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;margin-bottom:1.6rem}
+footer .big{font:800 clamp(2.4rem,5vw,4.4rem)/1 "Sofia XC",sans-serif;color:#FFFFFF}
 
 @media(max-width:860px){
   header{flex-wrap:wrap;gap:.5rem 1rem}
