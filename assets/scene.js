@@ -370,7 +370,7 @@ goBtn.addEventListener('click', () => {
     $('#t-status').textContent = JOBS[h.job].ok; $('#waiting').textContent = 'Nothing waiting'; goBtn.textContent = 'Next check';
   } else {
     h.go = null; h.job = (h.job + 1) % JOBS.length; h.rollT = T; h.roll = h.ww.r + 120; setMode('hold', T); const j = JOBS[h.job];
-    $('#t-title').textContent = j.s; $('#t-lines').innerHTML = j.l; $('#t-link').href = `https://ehcrea.github.io/${j.k}/`; $('#t-status').textContent = `Flight ${h.job + 1} waits for your go`; $('#waiting').textContent = '1 waiting for your go'; goBtn.textContent = 'Give the go';
+    $('#t-title').textContent = j.s; $('#t-lines').innerHTML = j.l; $('#t-link').href = `https://tools.ehcrea.com/${j.k}/`; $('#t-status').textContent = `Flight ${h.job + 1} waits for your go`; $('#waiting').textContent = '1 waiting for your go'; goBtn.textContent = 'Give the go';
   }
   if (still.matches) heroDraw(T);
 });

@@ -1,14 +1,14 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ehcrea.github.io/Engineering-Calculators/sitemap.xml
-Sitemap: https://ehcrea.github.io/cold-plate-calculator/sitemap.xml
-Sitemap: https://ehcrea.github.io/tolerance-chain-calculator/sitemap.xml
-Sitemap: https://ehcrea.github.io/vacuum-chamber-calculator/sitemap.xml
-Sitemap: https://ehcrea.github.io/o-ring-groove-designer/sitemap.xml
-Sitemap: https://ehcrea.github.io/galvanic-corrosion-checker/sitemap.xml
-Sitemap: https://ehcrea.github.io/bolted-joint-calculator/sitemap.xml
-Sitemap: https://ehcrea.github.io/mil-std-810-toolkit/sitemap.xml
-Sitemap: https://ehcrea.github.io/mechatronics-design-toolkit/sitemap.xml
-Sitemap: https://ehcrea.github.io/opto-mechanical-calculators/sitemap.xml
-Sitemap: https://ehcrea.github.io/emi-emc-calculators/sitemap.xml
+Sitemap: https://tools.ehcrea.com/Engineering-Calculators/sitemap.xml
+Sitemap: https://tools.ehcrea.com/cold-plate-calculator/sitemap.xml
+Sitemap: https://tools.ehcrea.com/tolerance-chain-calculator/sitemap.xml
+Sitemap: https://tools.ehcrea.com/vacuum-chamber-calculator/sitemap.xml
+Sitemap: https://tools.ehcrea.com/o-ring-groove-designer/sitemap.xml
+Sitemap: https://tools.ehcrea.com/galvanic-corrosion-checker/sitemap.xml
+Sitemap: https://tools.ehcrea.com/bolted-joint-calculator/sitemap.xml
+Sitemap: https://tools.ehcrea.com/mil-std-810-toolkit/sitemap.xml
+Sitemap: https://tools.ehcrea.com/mechatronics-design-toolkit/sitemap.xml
+Sitemap: https://tools.ehcrea.com/opto-mechanical-calculators/sitemap.xml
+Sitemap: https://tools.ehcrea.com/emi-emc-calculators/sitemap.xml
