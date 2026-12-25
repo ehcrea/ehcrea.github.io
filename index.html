@@ -7,56 +7,104 @@
   <title>ehcrea · free engineering calculators</title>
   <meta name="description" content="Free browser-based engineering calculators by ehcrea: precision flexures and beams, cold plates, tolerance stack-ups, O-ring grooves, vacuum chambers, galvanic corrosion, MIL-STD-810 vibration and shock tests, bolted joints, mechatronic motion control design and opto-mechanical lens mounts, windows, prisms, mirrors, flexures and athermal structures, and EMI/EMC design: emission limits, radiated emission estimates, PCB layout, decoupling, filters and shielding.">
   <link rel="canonical" href="https://tools.ehcrea.com/">
-  <style>
-    body { margin: 0; background: #0E1013; color: #9BA1AB; font: 17px/1.6 Inter, system-ui, -apple-system, sans-serif; }
-    main { max-width: 36rem; margin: 0 auto; padding: 4rem 1.5rem; }
-    h1 { color: #fff; font-size: 2.5rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
-    h1 span, a { color: #5B8CFF; }
-    a:hover { color: #7AA2FF; }
-    h2 { color: #fff; font-size: 1rem; margin: 2rem 0 .25rem; }
-    p { margin: 0 0 .75rem; }
-    footer { margin-top: 3rem; font-size: .9rem; color: #6B7280; }
-  </style>
+  <meta name="theme-color" content="#B5120C">
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<main>
-  <h1>ehcrea tools<span>.</span></h1>
-  <p>Free engineering calculators that run in your browser, no install or account needed. See them all with screenshots at <a href="https://tools.ehcrea.com/">tools.ehcrea.com</a>.</p>
+<a class="skip" href="#tools">Skip to the tools</a>
 
-  <h2><a href="https://ehcrea.github.io/Engineering-Calculators/">Precision Engineering Calculators</a></h2>
-  <p>Flexures, beam theory, Hertz contact, buckling, motion profiles and thermal effects, based on the JPE Precision Point formulas.</p>
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="#top">ehcrea tools<i>.</i></a>
+    <nav aria-label="Main">
+      <a href="#story">The story</a>
+      <a href="#tools">All tools</a>
+      <a href="https://ehcrea.com">ehcrea.com</a>
+    </nav>
+    <p class="waiting"><b></b><span id="waiting">1 waiting for your go</span></p>
+    <a class="btn line" href="#tools">Open a tool</a>
+  </header>
+  <h1>Run the numbers.<br>Then give the go.</h1>
+  <div class="low" id="hero-low">
+    <div class="intro">
+      <p>Eleven free engineering calculators, from the first tolerance to the last vibration test. They run in your browser, with no install and no account.</p>
+      <a class="btn solid" href="#tools">See all eleven</a>
+      <a class="btn line" href="#story">Follow the build</a>
+    </div>
+    <div class="ticket" id="ticket">
+      <div class="main">
+        <p class="status" aria-live="polite"><b></b><span id="t-status">Flight 1 waits for your go</span></p>
+        <h2 id="t-title">Adapter ring bolts</h2>
+        <p id="t-lines"><strong>M12, class 8.8, friction 0.12</strong><br>Tightening torque 84 N·m<br>Preload 41.9 kN</p>
+        <p class="small">A worked example. <a id="t-link" href="https://ehcrea.github.io/bolted-joint-calculator/">Check your own</a></p>
+      </div>
+      <div class="stub"><button type="button" id="go">Give the go</button></div>
+    </div>
+  </div>
+</section>
 
-  <h2><a href="https://ehcrea.github.io/cold-plate-calculator/">Cold Plate Calculator</a></h2>
-  <p>Liquid- and gas-cooled cold plates: 2D temperature map, coolant temperature rise, pressure drop and pump operating point.</p>
+<section class="story" id="story" aria-label="What happens before the launch">
+  <div class="stage">
+    <canvas id="story-canvas" aria-hidden="true"></canvas>
+    <div class="s-head" id="s-head"><h2>What happens before the launch</h2><p>Follow one telescope from the first drawing to the pad.</p></div>
+    <div class="clock" aria-hidden="true"><span id="clock-t">T−11:00</span><svg viewBox="-50 -50 100 100"><circle r="48" fill="#FFF6EA"/><g id="ticks"></g><path id="hh" d="M0 8V-26" stroke="#1C0509" stroke-width="7"/><path id="mh" d="M0 10V-38" stroke="#1C0509" stroke-width="5"/><g id="sh"><path d="M0 12V-24" stroke="#D42A1B" stroke-width="2.5"/><circle cy="-27" r="5" fill="#D42A1B"/></g></svg></div>
+    <div class="caps">
+      <article class="cap" data-stop="0"><h3>First, will the parts fit?</h3><div><p>Every part comes out slightly off. Add up the tolerances, fits and thermal growth before anyone cuts metal.</p><a href="https://ehcrea.github.io/tolerance-chain-calculator/">Open the Tolerance Chain Calculator</a></div></article>
+      <article class="cap" data-stop="1"><h3>A hinge with no play.</h3><div><p>Thin blades bend where a bearing would rattle. Size the flexures, beams and contacts that hold the telescope.</p><a href="https://ehcrea.github.io/Engineering-Calculators/">Open the Precision Engineering Calculators</a></div></article>
+      <article class="cap" data-stop="2"><h3>Hold the mirror. Don’t bend it.</h3><div><p>Clamp glass too hard and the image blurs, too softly and it shifts. Find the preload, bond and mount in between.</p><a href="https://ehcrea.github.io/opto-mechanical-calculators/">Open the Opto-Mechanical Calculators</a></div></article>
+      <article class="cap" data-stop="3"><h3>Point it, then keep it still.</h3><div><p>Tune the loop, choose the actuator and see what is left of the error once everything has settled.</p><a href="https://ehcrea.github.io/mechatronics-design-toolkit/">Open the Mechatronics Design Toolkit</a></div></article>
+      <article class="cap" data-stop="4"><h3>Carry the heat away.</h3><div><p>Route the channel, read the temperature map and check that the pump can push the coolant through.</p><a href="https://ehcrea.github.io/cold-plate-calculator/">Open the Cold Plate Calculator</a></div></article>
+      <article class="cap" data-stop="5"><h3>Now bolt it together.</h3><div><p>Preload, tightening torque, fatigue and thread stripping after VDI 2230, before the wrench comes out.</p><a href="https://ehcrea.github.io/bolted-joint-calculator/">Open the Bolted Joint Calculator</a></div></article>
+      <article class="cap" data-stop="6"><h3>Two metals, one salty coast.</h3><div><p>Put the wrong pair in contact and one of them slowly disappears. See which one, and how fast to worry.</p><a href="https://ehcrea.github.io/galvanic-corrosion-checker/">Open the Galvanic Corrosion Checker</a></div></article>
+      <article class="cap" data-stop="7"><h3>Seal the door.</h3><div><p>Squeeze, stretch, gland fill and extrusion gap: a good groove is what makes a cheap ring work.</p><a href="https://ehcrea.github.io/o-ring-groove-designer/">Open the O-Ring Groove Designer</a></div></article>
+      <article class="cap" data-stop="8"><h3>Take the air out.</h3><div><p>Practise space on the ground. Gas load, conductance and pump-down time tell you how long the wait is.</p><a href="https://ehcrea.github.io/vacuum-chamber-calculator/">Open the Vacuum Chamber Calculator</a></div></article>
+      <article class="cap" data-stop="9"><h3>Make it quiet.</h3><div><p>Every clock and cable is a small radio. Estimate the emissions and hold them under the limit line.</p><a href="https://ehcrea.github.io/emi-emc-calculators/">Open the EMI/EMC Design Calculators</a></div></article>
+      <article class="cap" data-stop="10"><h3>Shake it before the ride does.</h3><div><p>Turn the trip to the pad and beyond into vibration and shock tests, with levels, axes and durations.</p><a href="https://ehcrea.github.io/mil-std-810-toolkit/">Open the MIL-STD-810 Vibration &amp; Shock Selector</a></div></article>
+      <article class="cap" data-stop="11"><h3>The numbers hold. Go.</h3><div><p>Eleven checks, one telescope, no surprises on the way up.</p><a href="#tools">See all eleven tools</a></div></article>
+    </div>
+    <nav class="route" aria-label="Steps of the build">
+      <ol>
+        <li><button type="button" data-go="0"><span>Fits</span></button></li>
+        <li><button type="button" data-go="1"><span>Flexures</span></button></li>
+        <li><button type="button" data-go="2"><span>Optics</span></button></li>
+        <li><button type="button" data-go="3"><span>Motion</span></button></li>
+        <li><button type="button" data-go="4"><span>Cooling</span></button></li>
+        <li><button type="button" data-go="5"><span>Bolts</span></button></li>
+        <li><button type="button" data-go="6"><span>Corrosion</span></button></li>
+        <li><button type="button" data-go="7"><span>Seals</span></button></li>
+        <li><button type="button" data-go="8"><span>Vacuum</span></button></li>
+        <li><button type="button" data-go="9"><span>EMC</span></button></li>
+        <li><button type="button" data-go="10"><span>Vibration</span></button></li>
+        <li><button type="button" data-go="11"><span>Launch</span></button></li>
+      </ol>
+      <i id="route-car"></i>
+    </nav>
+  </div>
+</section>
 
-  <h2><a href="https://ehcrea.github.io/tolerance-chain-calculator/">Tolerance Chain Calculator</a></h2>
-  <p>1D tolerance stack-ups with ISO 286 fits, ISO 2768, play and thermal expansion. Worst case, RSS and Monte Carlo.</p>
-
-  <h2><a href="https://ehcrea.github.io/vacuum-chamber-calculator/">Vacuum Chamber Calculator</a></h2>
-  <p>Gas load, conductance, pump-down time, pump selection and wall strength of vacuum chambers.</p>
-
-  <h2><a href="https://ehcrea.github.io/o-ring-groove-designer/">O-Ring Groove Designer</a></h2>
-  <p>O-ring grooves for piston, rod, face, dovetail and boss seals: squeeze, gland fill, stretch and extrusion gap.</p>
-
-  <h2><a href="https://ehcrea.github.io/galvanic-corrosion-checker/">Galvanic Corrosion Checker</a></h2>
-  <p>Galvanic corrosion risk of two metals in contact: potential difference, which one corrodes, area-ratio effect and a colour-coded risk.</p>
-
-  <h2><a href="https://ehcrea.github.io/mil-std-810-toolkit/">MIL-STD-810 Vibration &amp; Shock Selector</a></h2>
-  <p>Turn a product's life cycle into a MIL-STD-810H test plan: Method 514.8 vibration and 516.8 shock tests with levels, axes, durations and ASD profiles.</p>
-
-  <h2><a href="https://ehcrea.github.io/bolted-joint-calculator/">Bolted Joint Calculator</a></h2>
-  <p>Bolted joints after VDI 2230: preload, tightening torque, joint diagram, fatigue, surface pressure and thread stripping in nuts, tapped holes, Heli-Coil and threaded inserts.</p>
-
-  <h2><a href="https://ehcrea.github.io/mechatronics-design-toolkit/">Mechatronics Design Toolkit</a></h2>
-  <p>Precision motion systems: dynamics and eigenmodes, vibration isolation, PID loop-shaping with C code export, Lorentz, reluctance and piezo actuators, amplifiers and dynamic error budgets.</p>
-
-  <h2><a href="https://ehcrea.github.io/opto-mechanical-calculators/">Opto-Mechanical Calculators</a></h2>
-  <p>Lens, mirror and structure design: lens preload, retainers and spring clips, contact, pad and thermal stress, glass strength, fracture and static fatigue, bonded joints, windows, domes, wedges, prisms and prism clamps, flexures, adhesive bonds, large-mirror supports and handling, lightweight mirrors, lens barrels, trusses and athermal mounts, shock and vibration, with a 165-material library.</p>
-
-  <h2><a href="https://ehcrea.github.io/emi-emc-calculators/">EMI/EMC Design Calculators</a></h2>
-  <p>Electromagnetic compatibility: dB and field conversions, CISPR 32 and FCC emission limits, clock harmonics, radiated emissions from PCB loops and cables against the limit, allowed loop area and ground track, PCB inductance and line impedance, decoupling, LC filters and shielding.</p>
-
-  <footer>© 2026 ehcrea · <a href="https://ehcrea.com">ehcrea.com</a> · <a href="https://erentozlu.com">erentozlu.com</a></footer>
+<main class="tools" id="tools">
+  <div class="wrap">
+    <h2>All eleven tools</h2>
+    <p class="lead">Free, in your browser. Screenshots of each one are at <a href="https://tools.ehcrea.com/">tools.ehcrea.com</a>.</p>
+    <ol>
+      <li><a href="https://ehcrea.github.io/tolerance-chain-calculator/"><span class="ic" data-icon="0" aria-hidden="true"></span><h3>Tolerance Chain Calculator</h3><p>1D tolerance stack-ups with ISO 286 fits, ISO 2768, play and thermal expansion. Worst case, RSS and Monte Carlo.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/Engineering-Calculators/"><span class="ic" data-icon="1" aria-hidden="true"></span><h3>Precision Engineering Calculators</h3><p>Flexures, beam theory, Hertz contact, buckling, motion profiles and thermal effects, based on the JPE Precision Point formulas.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/opto-mechanical-calculators/"><span class="ic" data-icon="2" aria-hidden="true"></span><h3>Opto-Mechanical Calculators</h3><p>Lens, mirror and structure design: lens preload, retainers and spring clips, contact, pad and thermal stress, glass strength, fracture and static fatigue, bonded joints, windows, domes, wedges, prisms and prism clamps, flexures, adhesive bonds, large-mirror supports and handling, lightweight mirrors, lens barrels, trusses and athermal mounts, shock and vibration, with a 165-material library.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/mechatronics-design-toolkit/"><span class="ic" data-icon="3" aria-hidden="true"></span><h3>Mechatronics Design Toolkit</h3><p>Precision motion systems: dynamics and eigenmodes, vibration isolation, PID loop-shaping with C code export, Lorentz, reluctance and piezo actuators, amplifiers and dynamic error budgets.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/cold-plate-calculator/"><span class="ic" data-icon="4" aria-hidden="true"></span><h3>Cold Plate Calculator</h3><p>Liquid- and gas-cooled cold plates: 2D temperature map, coolant temperature rise, pressure drop and pump operating point.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/bolted-joint-calculator/"><span class="ic" data-icon="5" aria-hidden="true"></span><h3>Bolted Joint Calculator</h3><p>Bolted joints after VDI 2230: preload, tightening torque, joint diagram, fatigue, surface pressure and thread stripping in nuts, tapped holes, Heli-Coil and threaded inserts.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/galvanic-corrosion-checker/"><span class="ic" data-icon="6" aria-hidden="true"></span><h3>Galvanic Corrosion Checker</h3><p>Galvanic corrosion risk of two metals in contact: potential difference, which one corrodes, area-ratio effect and a colour-coded risk.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/o-ring-groove-designer/"><span class="ic" data-icon="7" aria-hidden="true"></span><h3>O-Ring Groove Designer</h3><p>O-ring grooves for piston, rod, face, dovetail and boss seals: squeeze, gland fill, stretch and extrusion gap.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/vacuum-chamber-calculator/"><span class="ic" data-icon="8" aria-hidden="true"></span><h3>Vacuum Chamber Calculator</h3><p>Gas load, conductance, pump-down time, pump selection and wall strength of vacuum chambers.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/emi-emc-calculators/"><span class="ic" data-icon="9" aria-hidden="true"></span><h3>EMI/EMC Design Calculators</h3><p>Electromagnetic compatibility: dB and field conversions, CISPR 32 and FCC emission limits, clock harmonics, radiated emissions from PCB loops and cables against the limit, allowed loop area and ground track, PCB inductance and line impedance, decoupling, LC filters and shielding.</p><span class="open" aria-hidden="true">Open</span></a></li>
+      <li><a href="https://ehcrea.github.io/mil-std-810-toolkit/"><span class="ic" data-icon="10" aria-hidden="true"></span><h3>MIL-STD-810 Vibration &amp; Shock Selector</h3><p>Turn a product's life cycle into a MIL-STD-810H test plan: Method 514.8 vibration and 516.8 shock tests with levels, axes, durations and ASD profiles.</p><span class="open" aria-hidden="true">Open</span></a></li>
+    </ol>
+  </div>
 </main>
+<footer><div class="wrap"><p class="big">Good luck with the launch.</p><p>© 2026 ehcrea · <a href="https://ehcrea.com">ehcrea.com</a> · <a href="https://erentozlu.com">erentozlu.com</a></p></div></footer>
+<script src="assets/scene.js"></script>
 </body>
 </html>

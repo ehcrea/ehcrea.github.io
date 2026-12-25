@@ -1,0 +1,118 @@
+@font-face{font-family:"Sofia XC";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{--paper:#FFF6EA;--ink:#1C0509;--red:#D42A1B;--go:#0B8A5C;--deep:#0A3D30;--pad:clamp(1.25rem,2.9vw,2.75rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem/1.5 "Sofia Sans",system-ui,sans-serif}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h1,h2,h3{font-family:"Sofia XC","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #FFF3B0;outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px;z-index:9;background:var(--paper);padding:.6rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* hero */
+.hero{position:relative;min-height:max(100svh,40rem);display:flex;flex-direction:column;background:#B5120C;color:var(--paper);overflow:hidden}
+.hero>*:not(canvas){position:relative}
+header{display:flex;align-items:center;gap:1.5rem;padding:1.1rem var(--pad)}
+.logo{font:800 1.6rem/1 "Sofia XC",sans-serif;text-decoration:none;white-space:nowrap}
+.logo i{color:#FFC9A8;font-style:normal}
+header nav{display:flex;gap:1.6rem;margin:0 auto}
+header nav a{text-decoration:none;padding:.4rem 0}
+header nav a:hover{text-decoration:underline}
+.waiting{display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.waiting b{width:.6rem;height:.6rem;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px #fff3}
+.btn{display:inline-block;padding:.6rem 1rem;border:1.5px solid var(--paper);border-radius:3px;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn.solid{background:var(--paper);color:var(--ink)}
+.btn.line:hover{background:var(--paper);color:var(--ink)}
+.btn.solid:hover{background:#FFE3C8}
+h1{font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.92;padding:.6rem var(--pad) 0}
+.low{margin-top:auto;padding:0 var(--pad) 1.6rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.intro{max-width:27rem}
+.intro p{margin-bottom:1rem}
+.intro .btn{margin-right:.4rem}
+.ticket{display:flex;background:var(--paper);color:var(--ink);border-radius:4px;width:min(30rem,100%);
+  -webkit-mask:radial-gradient(circle 9px at calc(100% - 10rem) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 10rem) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 9px at calc(100% - 10rem) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 10rem) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket .main{flex:1;padding:.95rem 1rem .9rem 1.1rem;font-size:.94rem;line-height:1.42}
+.ticket h2{font-size:1.75rem;margin:.25rem 0 .3rem}
+.ticket .small{font-size:.84rem;margin-top:.4rem;color:#5d4144}
+.status{display:flex;gap:.55rem;align-items:baseline}
+.status b{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--red);transition:background .4s}
+.is-go .status b{background:var(--go)}
+.stub{flex:none;width:10rem;display:grid;place-items:center;border-left:1.5px dashed #1c050955;padding:.5rem}
+#go{font:700 1.02rem/1 "Sofia Sans",sans-serif;color:#fff;background:var(--go);border:2px solid var(--paper);box-shadow:0 0 0 2px var(--go);border-radius:99px;padding:.8rem 1.1rem;cursor:pointer;transition:transform .15s,background .2s}
+#go:hover{background:#076B47}#go:active{transform:scale(.95)}
+#go:focus-visible{outline-color:var(--ink);outline-offset:5px;border-radius:99px}
+.is-go #go{background:none;box-shadow:none;border-color:#0000;color:var(--ink);text-decoration:underline;text-underline-offset:.25em}
+
+/* story */
+.story{display:none;background:#16030A;color:var(--paper)}
+.js .story{display:block;height:calc(100vh + 12.1*78vh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.s-head{position:absolute;left:var(--pad);top:1.3rem}
+.s-head h2{font-size:clamp(1.7rem,3vw,2.7rem)}
+.clock{position:absolute;right:var(--pad);top:1.1rem;display:flex;align-items:center;gap:.7rem;background:#16030Acc;border-radius:99px;padding:.3rem .35rem .3rem 1.1rem;font:800 1.9rem/1 "Sofia XC",sans-serif;font-variant-numeric:tabular-nums}
+.clock svg{width:2.8rem;height:2.8rem}
+.cap{position:absolute;left:0;top:0;display:grid;grid-template-columns:2fr 3fr;gap:2rem;width:min(56rem,62vw);will-change:transform,opacity}
+.cap h3{font-size:clamp(1.8rem,2.6vw,2.5rem)}
+.cap p{max-width:31rem;margin-bottom:.45rem}
+.cap a{font-weight:700}
+.route{position:absolute;left:var(--pad);right:var(--pad);bottom:.9rem}
+.route::before{content:"";position:absolute;left:0;right:0;top:.44rem;height:1.5px;background:#fff6ea88}
+.route ol{list-style:none;display:flex;justify-content:space-between}
+.route li{width:0;display:flex;justify-content:center}
+.route li:first-child{justify-content:flex-start}.route li:last-child{justify-content:flex-end}
+.route button{all:unset;box-sizing:border-box;cursor:pointer;font-size:.86rem;padding-top:1.15rem;position:relative;min-width:2.75rem;text-align:center;white-space:nowrap}
+.route li:first-child button{text-align:left}.route li:last-child button{text-align:right}
+.route button::before{content:"";position:absolute;top:.17rem;left:calc(50% - .28rem);width:.56rem;height:.56rem;box-sizing:border-box;border:2px solid var(--paper);border-radius:50%;background:#16030A}
+.route li:first-child button::before{left:0}.route li:last-child button::before{left:auto;right:0}
+.route button:focus-visible{outline:3px solid #FFF3B0;outline-offset:2px}
+.route [aria-current] span{text-decoration:underline;text-underline-offset:.25em;font-weight:700}
+#route-car{position:absolute;left:0;top:.05rem;width:2rem;height:.8rem;margin-left:-1rem;border-radius:4px;background:var(--red);border:2px solid var(--paper);pointer-events:none}
+
+/* list */
+.wrap{max-width:78rem;margin:0 auto;padding:0 var(--pad)}
+.tools{padding:clamp(3.5rem,8vw,7rem) 0;position:relative;color:var(--deep)}
+.tools h2{font-size:clamp(2.8rem,6vw,5.4rem)}
+.lead{margin:.8rem 0 2.5rem;font-size:1.12rem}
+.tools ol{list-style:none;border-top:2px solid var(--deep)}
+.tools li a{display:grid;grid-template-columns:4.5rem minmax(12rem,2fr) 4fr auto;gap:1.5rem;align-items:center;padding:1.15rem .8rem;border-bottom:1.5px solid #0a3d3040;text-decoration:none;transition:background .2s,color .2s}
+.tools h3{font-size:1.75rem}
+.tools li p{max-width:46rem}
+.ic{width:4rem;height:4rem;border-radius:50%;background:var(--deep);color:var(--paper);display:grid;place-items:center;transition:background .2s}
+.ic svg{width:2.2rem;height:2.2rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.open{font-weight:700;border:1.5px solid;border-radius:99px;padding:.45rem 1.1rem}
+.tools li a:hover,.tools li a:focus-visible{background:var(--go);color:#fff}
+.tools li a:hover .ic,.tools li a:focus-visible .ic{background:var(--red)}
+.tools :focus-visible{outline-color:var(--ink)}
+footer{background:var(--deep);color:#DDF5DE;padding:3.5rem 0 2.5rem}
+footer .big{font:800 clamp(2.4rem,5vw,4.4rem)/1 "Sofia XC",sans-serif;margin-bottom:1.6rem;color:#F6FFD0}
+
+@media(max-width:860px){
+  header{flex-wrap:wrap;gap:.5rem 1rem}
+  header nav,header .btn{display:none}
+  .waiting{margin-left:auto}
+  .hero{min-height:max(100svh,52.5rem)}
+  h1{font-size:clamp(3.2rem,15vw,5.5rem)}
+  .low{flex-direction:column;align-items:stretch;gap:1.2rem;padding-bottom:1.2rem}
+  .ticket{width:100%;-webkit-mask-image:none;mask-image:none}
+  .stub{width:7.9rem}
+  .ticket .main{padding:.8rem .8rem .7rem 1rem}
+  .status{min-height:2.7rem;align-items:flex-start}.status b{margin-top:.4rem}
+  .ticket h2{margin-top:0}
+  #go{padding:.8rem .8rem}
+  .cap{display:block;width:calc(100vw - 2*var(--pad))}
+  .cap h3{margin-bottom:.5rem;font-size:2rem}
+  .route button{min-width:1.5rem;height:2.4rem}
+  .route button span{position:absolute;opacity:0;left:50%;transform:translateX(-50%)}
+  .route li:first-child span{left:0;transform:none}.route li:last-child span{left:auto;right:0;transform:none}
+  .route [aria-current] span{opacity:1}
+  .s-head p{display:none}.s-head h2{max-width:11rem}
+  .clock{font-size:1.5rem}.clock svg{width:2.2rem;height:2.2rem}
+  .tools li a{grid-template-columns:3.2rem 1fr;gap:.4rem 1rem;padding:1.2rem 0}
+  .tools li p{grid-column:2}.open{display:none}
+  .ic{width:3.2rem;height:3.2rem}.ic svg{width:1.8rem;height:1.8rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
