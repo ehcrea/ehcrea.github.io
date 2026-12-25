@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tools.ehcrea.com/Engineering-Calculators/sitemap.xml
+Sitemap: https://precision.ehcrea.com/sitemap.xml
 Sitemap: https://tools.ehcrea.com/cold-plate-calculator/sitemap.xml
 Sitemap: https://tools.ehcrea.com/tolerance-chain-calculator/sitemap.xml
 Sitemap: https://tools.ehcrea.com/vacuum-chamber-calculator/sitemap.xml
