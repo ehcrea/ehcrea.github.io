@@ -284,10 +284,16 @@ function shell(p, i) { // one bay of the building with its tunnel below
 
 /* ---------- hero ---------- */
 const hero = { cv: $('#hero-canvas'), go: null, wipe: null, mode: 'hold', job: 0, T0: 0 };
+// Translated pages (de/, nl/, tr/) set window.TEXTS; the English page has none.
+const LANG = document.documentElement.lang, tr = s => (window.TEXTS || {})[s] || s;
+// The EMI/EMC and mechatronics calculators have one page for all languages and read this key.
+const setLang = l => { try { localStorage.setItem('ehcrea.lang', l); } catch (e) { /* private mode */ } };
+if (LANG !== 'en') setLang(LANG);
+$$('a[hreflang]').forEach(a => a.addEventListener('click', () => setLang(a.hreflang)));
 const JOBS = [
   { s: 'Adapter ring bolts', l: '<strong>M12, class 8.8, friction 0.12</strong><br>Tightening torque 83 N·m<br>Preload 43.1 kN', k: 'bolted-joint-calculator', ok: 'Go. The bolts hold, and flight 1 is away.' },
-  { s: 'Instrument door seal', l: '<strong>3 mm O-ring in a 2.3 × 4.0 mm groove</strong><br>Squeeze 23 %<br>Gland fill 77 %', k: 'o-ring-groove-designer', ok: 'Go. The seal is tight, and flight 2 is away.' },
-  { s: 'Mirror cell stack-up', l: '<strong>Five parts in a row, ±0.1 mm each</strong><br>Worst case ±0.50 mm<br>RSS ±0.22 mm', k: 'tolerance-chain-calculator', ok: 'Go. The parts fit, and flight 3 is away.' },
+  { s: 'Instrument door seal', l: '<strong>3 mm O-ring in a 2.3 × 4.0 mm groove</strong><br>Squeeze 23 %<br>Gland fill 77 %', k: 'o-ring-groove-designer', t: 1, ok: 'Go. The seal is tight, and flight 2 is away.' },
+  { s: 'Mirror cell stack-up', l: '<strong>Five parts in a row, ±0.1 mm each</strong><br>Worst case ±0.50 mm<br>RSS ±0.22 mm', k: 'tolerance-chain-calculator', t: 1, ok: 'Go. The parts fit, and flight 3 is away.' },
 ];
 const BIRDS = [-428, -414, -390, -330, -318, -304, -236, -222, -170, -158, -130].map((x, i) => ({ x, i, off: 0 }));
 const wire = x => { const t = clamp((x + 470) / 592); return mix(-318, -455, t) + 74 * 4 * t * (1 - t) * .5; };
@@ -367,10 +373,10 @@ goBtn.addEventListener('click', () => {
   if (h.go === null) {
     if (h.roll) { h.roll = 0; h.rollT = 0; }
     h.go = still.matches ? T - 60 : T; setMode('go', T + .45); if (!still.matches) BIRDS.forEach(b => { if (!b.fly) { b.fly = T + .3 + rnd(b.i) * .5; b.dir = b.x > -200 && rnd(b.i) > .5 ? 1 : -1; } });
-    $('#t-status').textContent = JOBS[h.job].ok; $('#waiting').textContent = 'Nothing waiting'; goBtn.textContent = 'Next check';
+    $('#t-status').textContent = tr(JOBS[h.job].ok); $('#waiting').textContent = tr('Nothing waiting'); goBtn.textContent = tr('Next check');
   } else {
     h.go = null; h.job = (h.job + 1) % JOBS.length; h.rollT = T; h.roll = h.ww.r + 120; setMode('hold', T); const j = JOBS[h.job];
-    $('#t-title').textContent = j.s; $('#t-lines').innerHTML = j.l; $('#t-link').href = `https://tools.ehcrea.com/${j.k}/`; $('#t-status').textContent = `Flight ${h.job + 1} waits for your go`; $('#waiting').textContent = '1 waiting for your go'; goBtn.textContent = 'Give the go';
+    $('#t-title').textContent = tr(j.s); $('#t-lines').innerHTML = tr(j.l); $('#t-link').href = `https://tools.ehcrea.com/${j.k}/${LANG !== 'en' && j.t ? LANG + '/' : ''}`; $('#t-status').textContent = tr('Flight {n} waits for your go').replace('{n}', h.job + 1); $('#waiting').textContent = tr('1 waiting for your go'); goBtn.textContent = tr('Give the go');
   }
   if (still.matches) heroDraw(T);
 });
@@ -441,14 +447,14 @@ function storyLayout() {
   $('#s-head').style.opacity = clamp(1.4 - u * 2.4);
   const q = clamp(u / N); $('#route-car').style.left = q * 100 + '%';
   const st = Math.min(N, Math.round(c)); if (st !== curStop) { stops.forEach((b, i) => i === st ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); curStop = st; }
-  const m = Math.round(660 * (1 - q)), txt = m ? `T−${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` : u > N + .06 ? 'Lift-off' : 'T−00:00';
+  const m = Math.round(660 * (1 - q)), txt = m ? `T−${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` : u > N + .06 ? tr('Lift-off') : 'T−00:00';
   if (txt !== clockTxt) { $('#clock-t').textContent = clockTxt = txt; const a = 19 * 60 - m; $('#hh').setAttribute('transform', `rotate(${a / 2 % 360})`); $('#mh').setAttribute('transform', `rotate(${a * 6 % 360})`); }
 }
 /* footer link: jump, because a smooth scroll would replay the whole story backwards */
 $('#up').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'instant' }); $('.logo').focus({ preventScroll: true }); });
 const target = () => { const r = story.el.getBoundingClientRect(), run = r.height - story.H; return clamp(-r.top / run) * LAST; };
 const goTo = i => { const r = story.el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - story.H) * (i / LAST) + 1, behavior: still.matches ? 'auto' : 'smooth' }); };
-stops.forEach((b, i) => { b.setAttribute('aria-label', 'Go to step ' + (i + 1) + ': ' + b.textContent.trim()); b.addEventListener('click', () => goTo(i)); });
+stops.forEach((b, i) => { b.setAttribute('aria-label', tr('Go to step {n}: {name}').replace('{n}', i + 1).replace('{name}', b.textContent.trim())); b.addEventListener('click', () => goTo(i)); });
 
 /* ---------- small icons for the list ---------- */
 const ICONS = ['M3 5h18M5 5v13l3-3V5M14 5v10l3 3V5M8 12h6', 'M4 20h16M4 4h16v4H4zM7 8c0 6 3 6 3 12M14 8c0 6 3 6 3 12', 'M9 3c4 5 4 13 0 18M9 3c-4 5-4 13 0 18M13 12h9M2 12h3M13 12l8-5M13 12l8 5', 'M3 19h18M5 14h6v5H5zM3 9c3 0 3-6 6-6s3 8 6 8 2-3 6-3', 'M4 4h16v16H4zM4 8h12v4H8v4h12', 'M7 3h10v5H7zM10 8v13M14 8v13M10 12l4-1M10 16l4-1M10 20l4-1', 'M4 9v10a2 2 0 002 2h12a2 2 0 002-2V9M4 13h16M8 4v13M16 4v13M8 4h8', 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z', 'M12 4a8 8 0 100 16 8 8 0 000-16zM12 12l4-4M8 8.500v0M20 12h2M2 12h2M12 15h.01', 'M12 12v9M8.500 8.500a5 5 0 000 7M15.500 8.500a5 5 0 010 7M5.500 5.500a9 9 0 000 13M18.500 5.500a9 9 0 010 13M12 12h.01', 'M8 8h8v8H8zM5 8v8M2 10v4M19 8v8M22 10v4M6 20h12'];

@@ -1,5 +1,8 @@
 @font-face{font-family:"Sofia XC";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 @font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+/* ğ, ş, İ and other extended Latin letters; loaded only when a page uses them */
+@font-face{font-family:"Sofia XC";src:url(fonts/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 :root{--paper:#F1F6FF;--ink:#050C22;--red:#FF6B4A;--go:#1F5FE0;--deep:#0B1F52;--pad:clamp(1.25rem,2.9vw,2.75rem)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -19,6 +22,11 @@ header{display:flex;align-items:center;gap:1.5rem;padding:1.1rem var(--pad)}
 .logo{font:800 1.6rem/1 "Sofia XC",sans-serif;text-decoration:none;white-space:nowrap}
 .logo i{color:#7FB0FF;font-style:normal}
 header nav{display:flex;gap:1.6rem;margin:0 auto}
+header .langs{gap:0;margin:0}
+.langs a{padding:.4rem .45rem;font-size:.9rem;opacity:.8}
+.langs a:hover,.langs [aria-current]{opacity:1}
+.langs [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+.langs-long{margin-top:.5rem}
 header nav a{text-decoration:none;padding:.4rem 0}
 header nav a:hover{text-decoration:underline}
 .waiting{display:flex;align-items:center;gap:.5rem;white-space:nowrap}
@@ -82,7 +90,8 @@ h1{font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.92;padding:.6rem var(--pad)
 .lead{margin:.8rem 0 2.5rem;font-size:1.12rem}
 .tools ol{list-style:none;border-top:2px solid #5C88D0}
 .tools li a{display:grid;grid-template-columns:4.5rem minmax(12rem,2fr) 4fr auto;gap:1.5rem;align-items:center;padding:1.15rem .8rem;border-bottom:1.5px solid #5c88d055;text-decoration:none;transition:background .2s,color .2s}
-.tools h3{font-size:1.75rem}
+.tools h3{font-size:1.75rem;hyphens:manual}
+.tools h3 small{display:inline-block;font:600 .8rem/1 "Sofia Sans",sans-serif;letter-spacing:0;border:1px solid #7FB0FF99;border-radius:99px;padding:.22rem .55rem;vertical-align:.25em;color:#D3E3FF}
 .tools li p{max-width:46rem}
 .ic{width:4rem;height:4rem;border-radius:50%;background:var(--go);color:#fff;display:grid;place-items:center;transition:background .2s}
 .ic svg{width:2.2rem;height:2.2rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -93,10 +102,11 @@ footer{background:#040A1E;color:#D3E3FF;padding:3.5rem 0 2.5rem}
 footer .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;margin-bottom:1.6rem}
 footer .big{font:800 clamp(2.4rem,5vw,4.4rem)/1 "Sofia XC",sans-serif;color:#FFFFFF}
 
+@media(max-width:1000px){header .waiting{display:none}header nav a{white-space:nowrap}}
 @media(max-width:860px){
   header{flex-wrap:wrap;gap:.5rem 1rem}
-  header nav,header .btn{display:none}
-  .waiting{margin-left:auto}
+  header nav:not(.langs),header .btn,.waiting{display:none}
+  header .langs{margin-left:auto;margin-right:-.6rem}.langs a{padding:.55rem .6rem}
   .hero{min-height:max(100svh,52.5rem)}
   h1{font-size:clamp(3.2rem,15vw,5.5rem)}
   .low{flex-direction:column;align-items:stretch;gap:1.2rem;padding-bottom:1.2rem}
@@ -118,6 +128,7 @@ footer .big{font:800 clamp(2.4rem,5vw,4.4rem)/1 "Sofia XC",sans-serif;color:#FFF
   .tools li p{grid-column:2}.open{display:none}
   .ic{width:3.2rem;height:3.2rem}.ic svg{width:1.8rem;height:1.8rem}
 }
+@media(max-width:380px){.cap h3{font-size:1.8rem;margin-bottom:.35rem}.cap p{font-size:.92rem;line-height:1.4}.cap a{font-size:.94rem}}
 @media(max-width:860px) and (max-height:600px){.hero{min-height:48.5rem}h1{font-size:3.1rem}}
 @media(max-height:480px) and (max-width:760px){.intro p{display:none}.intro .btn{margin-bottom:.4rem}}
 /* phone on its side */
