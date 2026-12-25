@@ -285,7 +285,7 @@ function shell(p, i) { // one bay of the building with its tunnel below
 /* ---------- hero ---------- */
 const hero = { cv: $('#hero-canvas'), go: null, wipe: null, mode: 'hold', job: 0, T0: 0 };
 const JOBS = [
-  { s: 'Adapter ring bolts', l: '<strong>M12, class 8.8, friction 0.12</strong><br>Tightening torque 84 N·m<br>Preload 41.9 kN', k: 'bolted-joint-calculator', ok: 'Go. The bolts hold, and flight 1 is away.' },
+  { s: 'Adapter ring bolts', l: '<strong>M12, class 8.8, friction 0.12</strong><br>Tightening torque 83 N·m<br>Preload 43.1 kN', k: 'bolted-joint-calculator', ok: 'Go. The bolts hold, and flight 1 is away.' },
   { s: 'Instrument door seal', l: '<strong>3 mm O-ring in a 2.3 × 4.0 mm groove</strong><br>Squeeze 23 %<br>Gland fill 77 %', k: 'o-ring-groove-designer', ok: 'Go. The seal is tight, and flight 2 is away.' },
   { s: 'Mirror cell stack-up', l: '<strong>Five parts in a row, ±0.1 mm each</strong><br>Worst case ±0.50 mm<br>RSS ±0.22 mm', k: 'tolerance-chain-calculator', ok: 'Go. The parts fit, and flight 3 is away.' },
 ];
