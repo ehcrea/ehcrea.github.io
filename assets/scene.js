@@ -294,8 +294,8 @@ const wire = x => { const t = clamp((x + 470) / 592); return mix(-318, -455, t) 
 
 function heroBuild() {
   const h = hero, b = h.cv.getBoundingClientRect(); h.W = b.width; h.H = b.height; h.k = dpr; h.cv.width = h.W * dpr; h.cv.height = h.H * dpr; h.x = h.cv.getContext('2d');
-  const low = $('#hero-low').getBoundingClientRect(), h1 = $('.hero h1').getBoundingClientRect(), small = h.W <= 860;
-  h.gy = low.top - b.top - (small ? 34 : 44); h.S = clamp(small ? (h.gy - (h1.bottom - b.top) + 10) / 540 : (h.gy - 84) / 545, .4, 1.35); h.rx = h.W * (small ? .64 : .735);
+  const low = $('#hero-low').getBoundingClientRect(), h1 = $('.hero h1').getBoundingClientRect(), small = h.W <= 860 && innerHeight > 480;
+  h.gy = low.top - b.top - (small ? 34 : 44); h.S = clamp(small ? (h.gy - (h1.bottom - b.top) + 10) / 540 : (h.gy - (innerHeight > 480 ? 84 : 14)) / 545, .3, 1.35); h.rx = h.W * (small ? .64 : .735);
   h.ww = { l: -h.rx / h.S, r: (h.W - h.rx) / h.S };
   const S = h.S * dpr; h.set = {};
   for (const [n, C] of [['hold', HOLD], ['go', GO]]) {
@@ -314,7 +314,7 @@ function heroBuild() {
     d = `M${l} 0L${l} -72`; for (let q = l; q <= r + 50; q += 50) d += `L${q} ${-66 - 9 * Math.sin(q * .006)}`; p.f(D(d + `L${r + 50} 0Z`, l, -76, r - l + 50, 76), C.mid, C.near, 'b', .95);
     // assembly hall, tanks, trees
     for (let i = 0; i < 16; i++) cypress(p, C, -560 - i * 47 + rnd(i) * 26, -52 + rnd(i + 5) * 10, 70 + rnd(i + 2) * 66);
-    p.f(R(-1010, -250, 200, 206), C.white, C.shade, 'l', .95); p.f(R(-1010, -258, 200, 14), C.acc, C.acc2, 'l'); p.f(R(-944, -216, 68, 172), C.acc2, C.dark, 'b'); for (let y = -200; y < -50; y += 18) p.l(C.dark, 1.5, -944, y, -876, y); p.f(R(-810, -132, 130, 88), C.acc, C.acc2, 'l'); for (let i = 0; i < 5; i++) p.f(R(-796 + i * 23, -112, 13, 18), C.win);
+    if (innerHeight > 480) { p.f(R(-1010, -250, 200, 206), C.white, C.shade, 'l', .95); p.f(R(-1010, -258, 200, 14), C.acc, C.acc2, 'l'); p.f(R(-944, -216, 68, 172), C.acc2, C.dark, 'b'); for (let y = -200; y < -50; y += 18) p.l(C.dark, 1.5, -944, y, -876, y); p.f(R(-810, -132, 130, 88), C.acc, C.acc2, 'l'); for (let i = 0; i < 5; i++) p.f(R(-796 + i * 23, -112, 13, 18), C.win); }
     for (const q of [-592, -520]) { p.l(C.dark, 4, q - 20, -44, q - 15, -84).l(C.dark, 4, q + 20, -44, q + 15, -84); p.f(O(q, -98, 31), C.white, C.shade, 'l', 1); p.l(C.acc, 5, q - 30, -98, q + 30, -98); }
     p.l(C.dark, 5, -489, -92, -455, -92, -455, -30, -330, -30); for (let i = 0; i < 5; i++) cypress(p, C, 230 + i * 62 + rnd(i) * 20, -50, 60 + rnd(i + 8) * 50);
     // mast and cable
@@ -381,19 +381,19 @@ const story = { cv: $('#story-canvas'), el: $('#story'), u: 0, rooms: [] }, N = 
 const caps = $$('.cap'), stops = $$('.route button');
 const camU = u => { const i = Math.floor(u), f = u - i; return u >= N ? N : i + mix(f, ease(ease(f)), .75); };
 function storyBuild() {
-  const s = story, b = s.cv.getBoundingClientRect(); if (!b.width) return; s.W = b.width; s.H = b.height; s.cv.width = s.W * dpr; s.cv.height = s.H * dpr; s.x = s.cv.getContext('2d'); s.small = s.W <= 860;
-  s.gy = s.H * (s.small ? .57 : .665); s.S = clamp(Math.min((s.gy - (s.small ? 96 : 92)) / 505, s.W / (s.small ? 560 : 1180)), .42, 1.5); s.k = s.S * dpr; s.rooms = []; puffs = {};
+  const s = story, b = s.cv.getBoundingClientRect(); if (!b.width) return; s.W = b.width; s.H = $('.stage').offsetHeight; s.CH = b.height; /* canvas is taller than the stage: it also covers the area a phone toolbar frees up */ s.cv.width = s.W * dpr; s.cv.height = s.CH * dpr; s.x = s.cv.getContext('2d'); s.small = s.W <= 860 || s.H <= 480; s.low = s.H <= 480; /* phone on its side */ s.short = s.small && !s.low && s.H < 620;
+  s.gy = s.H * (s.low ? .6 : s.short ? .52 : s.small ? .57 : .665); s.S = clamp(Math.min((s.gy - (s.low ? 20 : s.small ? 96 : 92)) / 505, s.W / (s.small ? 560 : 1180)), s.low ? .28 : .4, 1.5); s.k = s.S * dpr; s.rooms = []; puffs = {};
   const S = s.k, wide = s.W / s.S;
   s.pad = {}; for (const [n, C] of [['hold', HOLD], ['go', GO]]) {
     s.pad[n] = { C, rocket: sprite(190, 480, 95, 445, S, p => rocket(p, C)),
       base: sprite(1200, 640, 420, 560, S, p => { padBase(p, C, -330, 780); tower(p, C); }) };
-    const bg = mk(s.cv.width, s.cv.height), x = bg.getContext('2d'); x.scale(dpr, dpr); const g = x.createLinearGradient(0, 0, 0, s.gy); C.sky.forEach((c, i) => g.addColorStop([0, .5, 1][i], c)); x.fillStyle = g; x.fillRect(0, 0, s.W, s.H); const p = new Pen(x, true); p.grain(R(0, 0, s.W, s.gy), C.sky[0], 't', .35);
+    const bg = mk(s.cv.width, s.cv.height), x = bg.getContext('2d'); x.scale(dpr, dpr); const g = x.createLinearGradient(0, 0, 0, s.gy); C.sky.forEach((c, i) => g.addColorStop([0, .5, 1][i], c)); x.fillStyle = g; x.fillRect(0, 0, s.W, s.CH); const p = new Pen(x, true); p.grain(R(0, 0, s.W, s.gy), C.sky[0], 't', .35);
     const cx = s.W * .5, R0 = 250 * s.S; halo(x, cx, s.gy - 210 * s.S, R0 * 2, C.glow, .75); p.f(O(cx, s.gy - 210 * s.S, R0), C.sun, C.ring, 'b', .9); for (let i = 1; i < 7; i++) p.s(O(cx, s.gy - 210 * s.S + i * 5, R0 * (1 - i * .13)), C.ring, 1.5);
-    let d = `M0 ${s.H}`; for (let q = 0; q <= s.W + 40; q += 40) d += `L${q} ${s.gy - (100 + 34 * Math.sin(q * .006) + 14 * Math.sin(q * .017)) * s.S}`; p.f(D(d + `L${s.W + 40} ${s.H}Z`, 0, s.gy - 150 * s.S, s.W, 150 * s.S), C.far, C.near, 'b', .9);
-    p.f(R(0, s.gy - 20 * s.S, s.W, s.H), C.soil, C.soil2, 'b', .9); s.pad[n].bg = bg;
+    let d = `M0 ${s.CH}`; for (let q = 0; q <= s.W + 40; q += 40) d += `L${q} ${s.gy - (100 + 34 * Math.sin(q * .006) + 14 * Math.sin(q * .017)) * s.S}`; p.f(D(d + `L${s.W + 40} ${s.CH}Z`, 0, s.gy - 150 * s.S, s.W, 150 * s.S), C.far, C.near, 'b', .9);
+    p.f(R(0, s.gy - 20 * s.S, s.W, s.CH), C.soil, C.soil2, 'b', .9); s.pad[n].bg = bg;
   }
-  s.night = mk(s.cv.width, s.cv.height); { const x = s.night.getContext('2d'); x.scale(dpr, dpr); const g = x.createLinearGradient(0, 0, 0, s.gy); g.addColorStop(0, '#040A1E'); g.addColorStop(.75, '#0E2458'); g.addColorStop(1, '#14306E'); x.fillStyle = g; x.fillRect(0, 0, s.W, s.H); for (let i = 0; i < 90; i++) { x.globalAlpha = .25 + rnd(i) * .6; x.fillStyle = '#DCE8FF'; x.fillRect(rnd(i + 100) * s.W, rnd(i + 200) * s.gy * .5, 1.6, 1.6); } x.globalAlpha = 1; new Pen(x, true).grain(R(0, 0, s.W, s.H), '#14306E', 'b', .5); }
-  s.soil = mk(s.cv.width, (s.H - s.gy + 4) * dpr); { const x = s.soil.getContext('2d'); x.scale(dpr, dpr); x.fillStyle = '#050D26'; x.fillRect(0, 0, s.W, s.H); new Pen(x, true).grain(R(0, 0, s.W, s.H - s.gy + 4), '#122B66', 't', .8); }
+  s.night = mk(s.cv.width, s.cv.height); { const x = s.night.getContext('2d'); x.scale(dpr, dpr); const g = x.createLinearGradient(0, 0, 0, s.gy); g.addColorStop(0, '#040A1E'); g.addColorStop(.75, '#0E2458'); g.addColorStop(1, '#14306E'); x.fillStyle = g; x.fillRect(0, 0, s.W, s.CH); for (let i = 0; i < 90; i++) { x.globalAlpha = .25 + rnd(i) * .6; x.fillStyle = '#DCE8FF'; x.fillRect(rnd(i + 100) * s.W, rnd(i + 200) * s.gy * .5, 1.6, 1.6); } x.globalAlpha = 1; new Pen(x, true).grain(R(0, 0, s.W, s.CH), '#14306E', 'b', .5); }
+  s.soil = mk(s.cv.width, (s.CH - s.gy + 4) * dpr); { const x = s.soil.getContext('2d'); x.scale(dpr, dpr); x.fillStyle = '#050D26'; x.fillRect(0, 0, s.W, s.CH); new Pen(x, true).grain(R(0, 0, s.W, s.CH - s.gy + 4), '#122B66', 't', .8); }
   s.moon = sprite(150, 150, 75, 75, S, p => { p.f(O(0, 0, 50), '#E6EFFF', '#6C8FD0', 'b', .7); p.s(O(0, 2, 38), '#A9C2EC', 1.3).s(O(0, 4, 25), '#A9C2EC', 1.3); });
   s.trees = sprite(1400, 200, 0, 190, S, p => { for (let i = 0; i < 22; i++) cypress(p, { tree: '#060F2A', near: '#14306E' }, 30 + i * 62 + rnd(i) * 30, 0, 80 + rnd(i + 3) * 100); });
   s.grass = sprite(1400, 70, 0, 50, S, p => { for (let i = 0; i < 44; i++) tuft(p, { leaf: '#0E2152', dark: '#060F2A', stem: '#3B8C92', flower: '#F06C4E' }, 10 + i * 31 + rnd(i) * 18, 8 + rnd(i + 1) * 10, i, rnd(i + 30) > .6); });
@@ -436,7 +436,7 @@ function storyDraw(T) {
 }
 let curStop = -1, clockTxt = '';
 function storyLayout() {
-  const s = story, u = s.u, c = camU(u), pad = s.small ? 20 : 0, step = s.small ? s.W : PITCH * s.S, top = s.gy + (s.small ? 62 : 74 * Math.min(1.1, s.S));
+  const s = story, u = s.u, c = camU(u), pad = s.small ? 20 : 0, step = s.small ? s.W : PITCH * s.S, top = s.gy + (s.low ? 18 : s.short ? 36 : s.small ? 62 : 74 * Math.min(1.1, s.S));
   caps.forEach((el, i) => { const d = i - c, x = s.small ? pad + d * step : s.W / 2 - Math.min(470 * s.S, s.W * .33) + d * step, o = clamp(1.5 - Math.abs(d) * 2.6); el.style.transform = `translate(${x}px,${top}px)`; el.style.opacity = o; el.style.visibility = o ? 'visible' : 'hidden'; });
   $('#s-head').style.opacity = clamp(1.4 - u * 2.4);
   const q = clamp(u / N); $('#route-car').style.left = q * 100 + '%';
