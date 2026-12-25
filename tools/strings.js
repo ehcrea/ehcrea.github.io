@@ -140,6 +140,6 @@ module.exports = {
   // tag behind the name of a tool whose interface is in English only
   englishOnly: { de: 'auf Englisch', nl: 'in het Engels', tr: 'İngilizce' },
   // calculators with a page per language, and those that are English only (the others follow "ehcrea.lang")
-  langPages: ['https://precision.ehcrea.com/', ...['tolerance-chain-calculator', 'cold-plate-calculator', 'galvanic-corrosion-checker', 'o-ring-groove-designer', 'vacuum-chamber-calculator'].map(s => `https://tools.ehcrea.com/${s}/`)],
-  english: ['opto-mechanical-calculators', 'bolted-joint-calculator', 'mil-std-810-toolkit'].map(s => `https://tools.ehcrea.com/${s}/`),
+  langPages: ['https://precision.ehcrea.com/', ...['tolerance-chain-calculator', 'cold-plate-calculator', 'galvanic-corrosion-checker', 'o-ring-groove-designer', 'vacuum-chamber-calculator', 'mil-std-810-toolkit'].map(s => `https://tools.ehcrea.com/${s}/`)],
+  english: ['opto-mechanical-calculators', 'bolted-joint-calculator'].map(s => `https://tools.ehcrea.com/${s}/`),
 };
