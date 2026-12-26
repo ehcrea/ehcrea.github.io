@@ -5,7 +5,7 @@
 @font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 :root{--paper:#F1F6FF;--ink:#050C22;--red:#FF6B4A;--go:#1F5FE0;--deep:#0B1F52;--pad:clamp(1.25rem,2.9vw,2.75rem)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#071230;color:var(--ink);font:500 1rem/1.5 "Sofia Sans",system-ui,sans-serif}
 h1,h2,h3,p,ol{margin:0;padding:0}
 h1,h2,h3{font-family:"Sofia XC","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1;text-wrap:balance}
